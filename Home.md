@@ -1,3 +1,3 @@
 # Sequential Monte Carlo
 
-Pawel's helper functions
+### [Pawel's Helper Functions](https://github.com/classicharlie/sequential_monte_carlo/wiki/Pawel's-Helper-Functions)
