@@ -17,18 +17,20 @@ for t in 2:T
 
     # MH steps are iterated on a length 10 Markov chain in case of degeneracy
     if θ.ess < 0.5*M
-        θ_new = randomWalk(θ)
+        for _ in 1:length_chain
+            θ_new = randomWalk(θ)
 
-        X_new[m,1:t] = bootstrapFilter(θ[m],N,y[1:t],X[m,1:t-1])
-        logW_new[m,1:t] = θ_new.logw[m,1:t] + X[m,1:t].logμ
-        θ_new = reweight(θ_new,logW_new)
+            X_new[m,1:t] = bootstrapFilter(θ[m],N,y[1:t],X[m,1:t-1])
+            logW_new[m,1:t] = θ_new.logw[m,1:t] + X[m,1:t].logμ
+            θ_new = reweight(θ_new,logW_new)
 
-        # X.logμ is the normalizing constant, and p(θ) is the prior
-        ratio = (X[t].logμ - X_new[t].logμ) + (log(p(θ)) - log(p(θ_new)))
+            # X.logμ is the normalizing constant, and p(θ) is the prior
+            ratio = (X[t].logμ - X_new[t].logμ) + (log(p(θ)) - log(p(θ_new)))
 
-        if rand() ≤ exp(ratio)
-            θ = θ_new
-            X[t] = X_new[t]
+            if rand() ≤ exp(ratio)
+                θ = θ_new
+                X[t] = X_new[t]
+            end
         end
     end
 end
