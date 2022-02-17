@@ -14,7 +14,7 @@ X = Matrix{Float64}(M,T)
 # weight particles by normalizing constant
 for m in 1:M
     X[m,:] = bootstrapFilter(N,y,θ)
-    θ.logμ[m] = sum(X[m,t].logμ for t in 1:T)
+    θ.logw[m] = sum(X[m,t].logμ for t in 1:T)
 end
 
 ξ = 1.e-12
