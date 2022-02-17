@@ -1,3 +1,5 @@
+### Algorithm Description
+
 Given a state space model with a transition vector x_t, measurement vector y_t, a vector of parameters for the model θ. The transition density is represented by p(x_t|x_{t-1}) and the measurement density is represented by p(y_t|x_t), while the parameters are chosen from a prior density represented by p(θ).
 
 To initialize the algorithm we choose θ_0 from the prior (for a linear Gaussian this is a truncated normal) and construct a particle cloud of N_θ.
