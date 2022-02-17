@@ -1,4 +1,4 @@
-# Algorithm Description
+## Algorithm Description
 
 Given a state space model with a transition vector x_t, measurement vector y_t, a vector of parameters for the model θ. The transition density is represented by p(x_t|x_{t-1}) and the measurement density is represented by p(y_t|x_t), while the parameters are chosen from a prior density represented by p(θ).
 
