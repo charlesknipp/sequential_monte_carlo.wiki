@@ -2,7 +2,7 @@ The original file was written in R, thus syntax follows the same convention:
 
 Author: Pawel Szerszen (pawel.j.szerszen@frb.gov)
 
-#### Summary Statistics
+## Summary Statistics
 
 ```r
 mean_exp <- function(x, log_weights, scaled = FALSE) {
@@ -28,7 +28,7 @@ Sigma_exp <- function(x, log_weights) {
 }
 ```
 
-#### Effective Sample Size
+## Effective Sample Size
 
 ```r
 ESS_calc <- function(logx) {
@@ -49,7 +49,7 @@ ESS_calc_mat <- function(logx) {
 }
 ```
 
-#### Truncated Distributions
+## Truncated Distributions
 
 ```r
 # draw from proposal denisty of transition to x_prop
