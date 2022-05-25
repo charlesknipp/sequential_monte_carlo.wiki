@@ -68,7 +68,7 @@ ess = 82.75418
 ess = 68.58121  [rejuvenating]   acc ratio: 0.0
 ```
 
-Finally, we see that the mean of the resulting particle set returns parameters which closely resemble those of the simulated model. They are not perfect by any means, but for a such as small benchmark it looks promising.
+Finally, we see that the mean of the resulting particle set returns parameters which closely resemble those of the simulated model. They are not perfect by any means, but for such a small benchmark it looks promising.
 
 ```julia
 > show(θ)
