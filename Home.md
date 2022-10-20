@@ -1,6 +1,6 @@
-## [Pawel's Helper Functions](https://github.com/classicharlie/sequential_monte_carlo/wiki/Pawel's-Helper-Functions)
+## [Demonstration](https://github.com/classicharlie/sequential_monte_carlo/wiki/Demo)
 
-A sequence of various function Pawel uses to generate a sample of parameters via a random walk, as well as calculations aiding in the MH steps.
+A demonstration of the package, its uses, and a little bit about the methodology.
 
 ## [Density Tempered SMC](https://github.com/classicharlie/sequential_monte_carlo/wiki/Density-Tempered-SMC)
 
