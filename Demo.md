@@ -147,7 +147,17 @@ density_tempered(sv_dt_smc,y)
 
 ## Application
 
-Using consumer expenditures data from [FRED](https://fred.stlouisfed.org/series/PCECTPI), we can replicate the model used in [Stock & Watson](https://www.princeton.edu/~mwatson/papers/Stock_Watson_JMCB_2007.pdf) for inflation de-trending. For this experiment, we can set up the model like so:
+Using consumer expenditures data from [FRED](https://fred.stlouisfed.org/series/PCECTPI), we can replicate the model used in [Stock & Watson](https://www.princeton.edu/~mwatson/papers/Stock_Watson_JMCB_2007.pdf) for inflation de-trending. Specifically, they use the unobserved component stochastic volatility model, which I have outlined below using notation consistent with this report.
+
+```
+x[t] ~ Normal(x[t-1],exp(0.5*σx[t-1]))
+y[t] ~ Normal(x[t],exp(0.5*σy[t]))
+
+σx[t] ~ Normal(σx[t-1],γ)
+σy[t] ~ Normal(σy[t-1],γ)
+```
+
+For this model, we define the generator `ucsv_mod(θ)` where `θ = [γ,x[0],(σx[0],σy[0])]` using the following specification.
 
 ```julia
 ucsv_mod(θ) = StateSpaceModel(
